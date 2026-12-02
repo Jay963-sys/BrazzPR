@@ -19,6 +19,21 @@ export const postType = defineType({
       },
     }),
     defineField({
+      name: "seoTitle",
+      title: "SEO title",
+      type: "string",
+      description: "Title shown in Google, about 50 to 60 characters. Leave empty to use the post title.",
+      validation: (rule) => rule.max(70),
+    }),
+    defineField({
+      name: "seoDescription",
+      title: "SEO description",
+      type: "text",
+      rows: 3,
+      description: "One sentence shown under the title in Google, about 120 to 155 characters.",
+      validation: (rule) => rule.max(170),
+    }),
+    defineField({
       name: "author",
       type: "reference",
       to: { type: "author" },
