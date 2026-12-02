@@ -4,6 +4,14 @@ import { urlFor as urlForImage } from "../../sanity/lib/image";
 import Link from "next/link";
 import Image from "next/image";
 import ShareButton from "../components/ShareButton";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Marketing and PR Insights from Nigeria",
+  description:
+    "Guides from BrazzPR on PR, reputation, influencer marketing, billboards, events and brand storytelling for brands in Nigeria and Africa.",
+  alternates: { canonical: "https://www.brazzprandcomms.com/blog" },
+};
 
 interface SanityImage {
   _type: "image";

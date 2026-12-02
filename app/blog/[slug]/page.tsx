@@ -6,6 +6,7 @@ import { PortableText } from "@portabletext/react";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
+import type { Metadata } from "next";
 import ShareButton from "../../components/ShareButton";
 
 export const revalidate = 60;
@@ -16,12 +17,44 @@ async function getPost(slug: string) {
     slug.current == $slug
   ][0]{
     title,
+    seoTitle,
+    seoDescription,
+    "excerpt": pt::text(body),
     publishedAt,
+    _updatedAt,
     mainImage,
     body
   }`;
 
   return client.fetch(query, { slug });
+}
+
+const SITE = "https://www.brazzprandcomms.com";
+
+function shortDescription(post: { seoDescription?: string; excerpt?: string }) {
+  if (post.seoDescription) return post.seoDescription;
+  const text = (post.excerpt || "").replace(/\s+/g, " ").trim();
+  return text.length > 155 ? text.slice(0, 152).replace(/\s+\S*$/, "") + "..." : text;
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const post = await getPost(slug);
+  if (!post) return {};
+  const description = shortDescription(post);
+  const url = `${SITE}/blog/${slug}`;
+  return {
+    // seoTitle already ends with "| BrazzPR", so skip the layout template for it
+    title: post.seoTitle ? { absolute: post.seoTitle } : post.title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { title: post.seoTitle || post.title, description, url, type: "article" },
+    twitter: { title: post.seoTitle || post.title, description },
+  };
 }
 
 export default async function BlogPost({
@@ -37,8 +70,25 @@ export default async function BlogPost({
     notFound();
   }
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: shortDescription(post),
+    datePublished: post.publishedAt,
+    dateModified: post._updatedAt,
+    mainEntityOfPage: `${SITE}/blog/${slug}`,
+    ...(post.mainImage && { image: urlForImage(post.mainImage).width(1200).url() }),
+    author: { "@type": "Organization", name: "BrazzPR", url: SITE },
+    publisher: { "@id": `${SITE}/#organization` },
+  };
+
   return (
     <article className="bg-white min-h-screen py-32 px-6">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
       <div className="max-w-3xl mx-auto">
         {/* Back Link */}
         <Link

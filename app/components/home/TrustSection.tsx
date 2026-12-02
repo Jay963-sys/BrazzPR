@@ -50,10 +50,18 @@ function useCountUp(
   end: string | number,
   duration: number = 2000
 ): UseCountUpReturn {
-  const [count, setCount] = useState<number>(0);
+  const numericTarget: number = parseFloat(end.toString().replace(/[^0-9.]/g, ""));
+  // Start at the real number so the server HTML (what Google reads) is not "0"
+  const [count, setCount] = useState<number>(numericTarget);
   const [hasAnimated, setHasAnimated] = useState<boolean>(false);
   const ref = useRef<HTMLDivElement | null>(null);
   const isInView: boolean = useInView(ref, { once: true, margin: "-100px" });
+
+  // Reset to 0 in the browser so the count-up still plays when scrolled into view
+  useEffect(() => {
+    if (!hasAnimated) setCount(0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     if (!isInView || hasAnimated) return;

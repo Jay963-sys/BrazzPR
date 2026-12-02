@@ -73,6 +73,125 @@ export const metadata: Metadata = {
   },
 };
 
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": "https://www.brazzprandcomms.com/#organization",
+  "name": "BrazzPR",
+  "alternateName": "BrazzPR and Comms",
+  "url": "https://www.brazzprandcomms.com/",
+  "email": "hello@brazzprandcomms.com",
+  "telephone": "+2348098546762",
+  "contactPoint": [
+    {
+      "@type": "ContactPoint",
+      "telephone": "+2348098546762",
+      "contactType": "customer service",
+      "areaServed": "NG"
+    },
+    {
+      "@type": "ContactPoint",
+      "telephone": "+447498987137",
+      "contactType": "customer service",
+      "areaServed": "GB"
+    }
+  ],
+  "foundingDate": "2018",
+  "description": "Strategic PR, 360 marketing and creative communications agency serving brands in Lagos, Nigeria, wider Africa and London.",
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Lagos"
+    },
+    {
+      "@type": "Country",
+      "name": "Nigeria"
+    },
+    {
+      "@type": "Continent",
+      "name": "Africa"
+    },
+    {
+      "@type": "City",
+      "name": "London"
+    }
+  ],
+  "sameAs": [
+    "https://www.linkedin.com/company/brazzpr-and-comms/",
+    "https://x.com/brazzpr",
+    "https://www.instagram.com/brazzprandcomms"
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Services",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "360 Marketing Strategy"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Public Relations and Media Relations"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Traditional Marketing (Print, TV, Radio and OOH)"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Events and Experiential Marketing"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Influencer Marketing and Creative Campaigns"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Branding and Creative Direction"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Digital Content and Video Production"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Executive Profiling"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Digital Marketing"
+        }
+      }
+    ]
+  }
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -87,6 +206,10 @@ export default function RootLayout({
           autoClose={2000}
           hideProgressBar={true}
           theme="colored"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
         {children}
         <CookieBanner />
